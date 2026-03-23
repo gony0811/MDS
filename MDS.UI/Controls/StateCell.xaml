@@ -1,0 +1,21 @@
+<UserControl x:Class="MDS.UI.Controls.StateCell"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="root"
+             MinWidth="70" Margin="2">
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+        <Ellipse x:Name="indicator" Width="12" Height="12" Margin="0 0 5 0">
+            <Ellipse.Style>
+                <Style TargetType="Ellipse">
+                    <Setter Property="Fill" Value="#444444"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsOn, ElementName=root}" Value="True">
+                            <Setter Property="Fill" Value="#2ECC71"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Ellipse.Style>
+        </Ellipse>
+        <TextBlock Text="{Binding Label, ElementName=root}" FontSize="11" VerticalAlignment="Center"/>
+    </StackPanel>
+</UserControl>

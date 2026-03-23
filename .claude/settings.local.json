@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(xargs wc:*)",
+      "Bash(find /c/source/mds/MOTION-DIAGNOSTICS/EPLE.Core -type f -name *.cs)",
+      "Bash(grep -r \"public class\\\\|public interface\\\\|public enum\" /c/source/mds/MOTION-DIAGNOSTICS/Device.ACS/*.cs)",
+      "Bash(dotnet build:*)",
+      "Bash(grep -r 'using Telerik.Windows' /c/source/MDS/MDS.UI --include=*.cs)",
+      "Bash(grep -E \"\\\\.cs$\")",
+      "Bash(grep -E \"\\\\.\\(cs|xaml\\)$\")",
+      "Bash(dotnet ef:*)",
+      "Bash(find /c/source/HCB/src/HCB -name *.xaml -type f)",
+      "Bash(find /c/source/HCB/src/HCB.UI -name *.xaml -type f)"
+    ]
+  }
+}

@@ -1,0 +1,133 @@
+<UserControl x:Class="MDS.UI.Pages.MotionPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:telerik="http://schemas.telerik.com/2008/xaml/presentation"
+             xmlns:controls="clr-namespace:MDS.UI.Controls">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+    </UserControl.Resources>
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition />
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Motion Control" FontSize="20" FontWeight="SemiBold" Margin="0 0 0 10"/>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="250"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Left: Axis List -->
+            <Border BorderBrush="{DynamicResource Border.Bg}" BorderThickness="1" CornerRadius="6" Padding="5" Margin="0 0 10 0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition />
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Axis List" FontSize="14" FontWeight="SemiBold" Margin="5 0 0 5"/>
+                    <telerik:RadListBox Grid.Row="1"
+                                        ItemsSource="{Binding AxisList}"
+                                        SelectedItem="{Binding SelectedAxis, Mode=TwoWay}"
+                                        DisplayMemberPath="DisplayName"/>
+                </Grid>
+            </Border>
+
+            <!-- Right: Selected Axis Detail -->
+            <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel Visibility="{Binding HasSelectedAxis, Converter={StaticResource BoolToVisibilityConverter}}">
+
+                    <!-- Motor State Control -->
+                    <controls:MotorStateControl Status="{Binding SelectedAxis.Status}" Margin="0 0 0 10"/>
+
+                    <!-- Servo & Home -->
+                    <Border BorderBrush="{DynamicResource Border.Bg}" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0 0 0 10">
+                        <StackPanel>
+                            <TextBlock Text="Servo / Home" FontSize="13" FontWeight="SemiBold" Margin="0 0 0 8"/>
+                            <StackPanel Orientation="Horizontal">
+                                <telerik:RadButton Content="Servo ON" Width="100" Padding="0 8" Click="ServoOn_Click"/>
+                                <telerik:RadButton Content="Servo OFF" Width="100" Padding="0 8" Margin="8 0 0 0" Click="ServoOff_Click"/>
+                                <telerik:RadButton Content="Home" Width="100" Padding="0 8" Margin="8 0 0 0" Click="Home_Click"/>
+                                <telerik:RadButton Content="E-STOP ALL" Width="120" Padding="0 8" Margin="20 0 0 0"
+                                                   Foreground="White" Click="EStopAll_Click"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Jog Control -->
+                    <Border BorderBrush="{DynamicResource Border.Bg}" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0 0 0 10">
+                        <StackPanel>
+                            <TextBlock Text="Jog Control" FontSize="13" FontWeight="SemiBold" Margin="0 0 0 8"/>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="Speed:" VerticalAlignment="Center" Margin="0 0 8 0"/>
+                                <telerik:RadWatermarkTextBox Text="{Binding JogSpeed, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                             Width="100" WatermarkContent="Speed" Margin="0 0 15 0"/>
+                                <telerik:RadButton Content="Jog -" Width="80" Padding="0 8" Click="JogMinus_Click"/>
+                                <telerik:RadButton Content="Stop" Width="80" Padding="0 8" Margin="8 0 0 0" Click="JogStop_Click"/>
+                                <telerik:RadButton Content="Jog +" Width="80" Padding="0 8" Margin="8 0 0 0" Click="JogPlus_Click"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Position Move -->
+                    <Border BorderBrush="{DynamicResource Border.Bg}" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0 0 0 10">
+                        <StackPanel>
+                            <TextBlock Text="Position Move" FontSize="13" FontWeight="SemiBold" Margin="0 0 0 8"/>
+                            <StackPanel Orientation="Horizontal" Margin="0 0 0 8">
+                                <TextBlock Text="Position:" VerticalAlignment="Center" Margin="0 0 8 0"/>
+                                <telerik:RadWatermarkTextBox Text="{Binding MovePosition, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                             Width="120" WatermarkContent="Position" Margin="0 0 15 0"/>
+                                <TextBlock Text="Speed:" VerticalAlignment="Center" Margin="0 0 8 0"/>
+                                <telerik:RadWatermarkTextBox Text="{Binding MoveSpeed, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                             Width="100" WatermarkContent="Speed"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <telerik:RadButton Content="Abs Move" Width="100" Padding="0 8" Click="MoveAbsolute_Click"/>
+                                <telerik:RadButton Content="Rel Move" Width="100" Padding="0 8" Margin="8 0 0 0" Click="MoveRelative_Click"/>
+                                <telerik:RadButton Content="Stop" Width="100" Padding="0 8" Margin="8 0 0 0" Click="MoveStop_Click"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Position List -->
+                    <Border BorderBrush="{DynamicResource Border.Bg}" BorderThickness="1" CornerRadius="6" Padding="10">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="200"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Text="Position List" FontSize="13" FontWeight="SemiBold" Margin="0 0 0 8"/>
+
+                            <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0 0 0 5">
+                                <telerik:RadButton Content="Add" Padding="12 4" Click="AddPosition_Click"/>
+                                <telerik:RadButton Content="Delete" Padding="12 4" Margin="5 0 0 0" Click="DeletePosition_Click"/>
+                                <telerik:RadButton Content="Teach" Padding="12 4" Margin="5 0 0 0" Click="TeachPosition_Click"/>
+                                <telerik:RadButton Content="Move To" Padding="12 4" Margin="5 0 0 0" Click="MoveToPosition_Click"/>
+                            </StackPanel>
+
+                            <telerik:RadGridView Grid.Row="2"
+                                                 ItemsSource="{Binding PositionList}"
+                                                 SelectedItem="{Binding SelectedPosition, Mode=TwoWay}"
+                                                 AutoGenerateColumns="False"
+                                                 ShowGroupPanel="False"
+                                                 RowIndicatorVisibility="Collapsed"
+                                                 SelectionMode="Single"
+                                                 CanUserInsertRows="False"
+                                                 CanUserDeleteRows="False">
+                                <telerik:RadGridView.Columns>
+                                    <telerik:GridViewDataColumn Header="Name" DataMemberBinding="{Binding Name}" Width="*"/>
+                                    <telerik:GridViewDataColumn Header="Position" DataMemberBinding="{Binding Position}" Width="120" DataFormatString="{}{0:F3}"/>
+                                    <telerik:GridViewDataColumn Header="Speed" DataMemberBinding="{Binding Speed}" Width="100" DataFormatString="{}{0:F2}"/>
+                                </telerik:RadGridView.Columns>
+                            </telerik:RadGridView>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</UserControl>

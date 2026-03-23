@@ -1,0 +1,51 @@
+<UserControl x:Class="MDS.UI.Controls.MotorStateControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:telerik="http://schemas.telerik.com/2008/xaml/presentation"
+             xmlns:local="clr-namespace:MDS.UI.Controls"
+             x:Name="root">
+    <Border BorderBrush="{DynamicResource Border.Bg}" BorderThickness="1" CornerRadius="6" Padding="10">
+        <Grid DataContext="{Binding Status, ElementName=root}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header: Axis Name -->
+            <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="Bold" Margin="0 0 0 8"/>
+
+            <!-- Status Indicators 2x4 -->
+            <UniformGrid Grid.Row="1" Rows="2" Columns="4" Margin="0 0 0 8">
+                <local:StateCell Label="ENABLE" IsOn="{Binding IsEnabled}"/>
+                <local:StateCell Label="BUSY" IsOn="{Binding IsBusy}"/>
+                <local:StateCell Label="ALARM" IsOn="{Binding IsAlarm}"/>
+                <local:StateCell Label="INPOS" IsOn="{Binding IsInPosition}"/>
+                <local:StateCell Label="P-LIMIT" IsOn="{Binding IsPositiveLimit}"/>
+                <local:StateCell Label="HOME" IsOn="{Binding IsHomeDone}"/>
+                <local:StateCell Label="N-LIMIT" IsOn="{Binding IsNegativeLimit}"/>
+                <local:StateCell Label="──" IsOn="False"/>
+            </UniformGrid>
+
+            <!-- Numeric Values -->
+            <UniformGrid Grid.Row="2" Rows="1" Columns="4">
+                <StackPanel Margin="0 0 8 0">
+                    <TextBlock Text="CURRENT POS" FontSize="10" Foreground="{DynamicResource Brush.Input.Fg.Muted}"/>
+                    <TextBlock Text="{Binding FeedbackPosition, StringFormat=F3}" FontSize="14" FontWeight="SemiBold"/>
+                </StackPanel>
+                <StackPanel Margin="0 0 8 0">
+                    <TextBlock Text="COMMAND POS" FontSize="10" Foreground="{DynamicResource Brush.Input.Fg.Muted}"/>
+                    <TextBlock Text="{Binding CommandPosition, StringFormat=F3}" FontSize="14" FontWeight="SemiBold"/>
+                </StackPanel>
+                <StackPanel Margin="0 0 8 0">
+                    <TextBlock Text="VELOCITY" FontSize="10" Foreground="{DynamicResource Brush.Input.Fg.Muted}"/>
+                    <TextBlock Text="{Binding ActualVelocity, StringFormat=F2}" FontSize="14" FontWeight="SemiBold"/>
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Text="FOLLOW ERR" FontSize="10" Foreground="{DynamicResource Brush.Input.Fg.Muted}"/>
+                    <TextBlock Text="{Binding FollowingError, StringFormat=F4}" FontSize="14" FontWeight="SemiBold"/>
+                </StackPanel>
+            </UniformGrid>
+        </Grid>
+    </Border>
+</UserControl>

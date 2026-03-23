@@ -1,0 +1,53 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--  HCB Dark Navy Palette                         -->
+    <!-- ═══════════════════════════════════════════════ -->
+
+    <!-- Panel / Background -->
+    <SolidColorBrush x:Key="Brush.Panel"           Color="#FF0B1628"/>
+    <SolidColorBrush x:Key="Border.Bg"             Color="#FF16233B"/>
+
+    <!-- DataGrid -->
+    <SolidColorBrush x:Key="DG.Foreground"         Color="#FFFFFFFF"/>
+    <SolidColorBrush x:Key="DG.HeaderForeground"   Color="#FFFFFFFF"/>
+    <SolidColorBrush x:Key="DG.HoverOverlay"       Color="#1AFFFFFF"/>
+    <SolidColorBrush x:Key="DG.SelectOverlay"      Color="#330767B3"/>
+    <SolidColorBrush x:Key="DG.Separator"          Color="#FF16233B"/>
+
+    <!-- Button -->
+    <SolidColorBrush x:Key="Btn.Bg"               Color="#223149"/>
+    <SolidColorBrush x:Key="Btn.Bg.Hover"         Color="#2A3D5C"/>
+    <SolidColorBrush x:Key="Btn.Bg.Pressed"       Color="#1A2942"/>
+    <SolidColorBrush x:Key="Btn.Fg"               Color="#FFFFFFFF"/>
+    <SolidColorBrush x:Key="Btn.DisabledBg"       Color="#141F35"/>
+    <SolidColorBrush x:Key="Btn.DisabledFg"       Color="#80FFFFFF"/>
+
+    <!-- Input / TextBox -->
+    <SolidColorBrush x:Key="Brush.Input.Bg"             Color="#14233B"/>
+    <SolidColorBrush x:Key="Brush.Input.Border"         Color="#16233B"/>
+    <SolidColorBrush x:Key="Brush.Input.Border.Hover"   Color="#1D2E4A"/>
+    <SolidColorBrush x:Key="Brush.Input.Border.Focus"   Color="#0767B3"/>
+    <SolidColorBrush x:Key="Brush.Input.Fg"             Color="#FFFFFFFF"/>
+    <SolidColorBrush x:Key="Brush.Input.Fg.Muted"       Color="#B3FFFFFF"/>
+    <SolidColorBrush x:Key="Brush.Input.Selection"      Color="#2A86D7"/>
+
+    <!-- Circular Button -->
+    <SolidColorBrush x:Key="Btn.Circle.Outer"     Color="#16233B"/>
+    <SolidColorBrush x:Key="Btn.Circle.Bg"        Color="#223149"/>
+    <SolidColorBrush x:Key="Btn.Circle.Bg.Hover"  Color="#2A3D5C"/>
+    <SolidColorBrush x:Key="Btn.Circle.Bg.Down"   Color="#1A2942"/>
+    <SolidColorBrush x:Key="Btn.Circle.Fg"        Color="#FFFFFFFF"/>
+
+    <!-- Toggle Switch -->
+    <SolidColorBrush x:Key="Switch.Track.Off"     Color="#16233B"/>
+    <SolidColorBrush x:Key="Switch.Track.On"      Color="#0767B3"/>
+    <SolidColorBrush x:Key="Switch.Knob"          Color="#FFFFFFFF"/>
+    <SolidColorBrush x:Key="Switch.Knob.Shadow"   Color="#33000000"/>
+
+    <!-- Toggle Button -->
+    <SolidColorBrush x:Key="Tgl.Bg"               Color="#3A7AFE"/>
+    <SolidColorBrush x:Key="Tgl.CheckedBg"        Color="#2A5ED6"/>
+
+</ResourceDictionary>
